@@ -1,141 +1,152 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
-
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
+.wrapper {
   display: flex;
+  flex-direction: column;
   min-height: 100vh;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
 }
 
 .main {
+  flex: 1;
+}
+
+.hero {
+  position: relative;
+  height: 80vh;
+  min-height: 600px;
+  background-color: #f0f0f0;
+  background-image: url('/hero-bg.png');
+  background-size: cover;
   display: flex;
-  min-height: 100vh;
-  width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
-}
-
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
-}
-
-.ctas a {
-  display: flex;
-  justify-content: center;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
+}
+
+.heroContainer {
+  width: 100%;
+}
+
+.heroContent {
+  padding: 60px;
+  max-width: 600px;
+}
+
+.heroTitle {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.heroMain {
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--color-white);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.heroSub {
+  font-size: 1.5rem;
+  color: var(--color-orange);
   font-weight: 500;
+  letter-spacing: 0.1em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.heroDesc {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  color: var(--color-off-white);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.section {
+  padding: 100px 20px;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
+.graySection {
+  background-color: var(--color-light-gray);
+  padding: 100px 20px;
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
-
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
+/* Feature Cards */
+.featureCard {
+  text-align: center;
+  padding: 40px 20px;
+  border: 1px solid var(--color-border-gray);
+  border-radius: var(--radius-md);
+  transition: transform 0.3s;
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
+.featureCard:hover {
+  transform: translateY(-5px);
+}
+
+.featureCard h3 {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+  color: var(--color-orange);
+}
+
+/* Car Cards */
+.carCard {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.3s;
+}
+
+.carCard:hover {
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.cardImagePlaceholder {
+  width: 100%;
+  height: 250px;
+  background-color: #ddd;
+  background-image: url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=2670&auto=format&fit=crop');
+  /* Placeholder */
+  background-size: cover;
+  background-position: center;
+}
+
+.cardContent {
+  padding: 24px;
+}
+
+.cardTitle {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.cardSpec {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+}
+
+/* Parts Banner */
+.partsBanner {
+  background-color: #333;
+  color: #fff;
+  padding: 60px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1542282088-fe8426682b8f?q=80&w=2670&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+}
+
+.partsBanner h3 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  font-family: var(--font-title);
+}
+
+@media (max-width: 768px) {
+  .heroContent {
+    padding: 30px;
   }
 
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+  .heroMain {
+    font-size: 2.5rem;
   }
 }

@@ -1,0 +1,84 @@
+.header {
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--color-border-gray);
+    backdrop-filter: blur(10px);
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logoText {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 24px;
+    letter-spacing: 0.1em;
+    color: var(--color-black);
+}
+
+.nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.navList {
+    display: flex;
+    gap: 40px;
+}
+
+.navItem a {
+    font-family: var(--font-title);
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--color-dark-gray);
+    letter-spacing: 0.05em;
+    position: relative;
+}
+
+.navItem a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--color-orange);
+    transition: width 0.3s ease;
+}
+
+.navItem a:hover::after {
+    width: 100%;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+}
+
+.catalogBtn {
+    background-color: var(--color-orange);
+    color: var(--color-white);
+    padding: 10px 20px;
+    border-radius: 9999px;
+    font-family: var(--font-title);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    transition: background-color 0.3s;
+}
+
+.catalogBtn:hover {
+    background-color: #e68a00;
+    opacity: 1;
+    /* Override default link hover opacity */
+}
